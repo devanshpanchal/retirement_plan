@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0D2538;
+  --color-gold: #E6B333;
+  --color-gold-light: #F2D280;
+  
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-size: 18px; /* Senior optimized base font size */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Material 3 style elevation */
+.m3-card {
+  background-color: white;
+  border-radius: 28px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.m3-button-filled {
+  background-color: var(--color-navy);
+  color: white;
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.m3-button-filled:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.m3-button-filled:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.m3-button-tonal {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-weight: 500;
+}
+
+/* Progress bar animation */
+.progress-bar-fill {
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Senior optimized touch targets */
+button, input[type="radio"], input[type="checkbox"] {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+input[type="text"], textarea {
+  font-size: 1.1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+
+@media print {
+  body {
+    background-color: white;
+  }
+  .m3-card {
+    box-shadow: none;
+    border: 1px solid #eee;
+    border-radius: 0;
+    padding: 0 !important;
+  }
+  .print\:hidden, button, header, footer {
+    display: none !important;
+  }
+  .prose {
+    max-width: 100% !important;
+  }
+  h2 {
+    color: #0D2538 !important;
+  }
+}
+
+/* Archetype Themes */
+.theme-sage { --archetype-color: #3b82f6; }
+.theme-catalyst { --archetype-color: #8b5cf6; }
+.theme-artisan { --archetype-color: #f59e0b; }
+.theme-architect { --archetype-color: #64748b; }
+
+.archetype-highlight {
+  border-left: 8px solid var(--archetype-color);
+  background-color: color-mix(in srgb, var(--archetype-color), transparent 95%);
+}
